@@ -1,0 +1,275 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #0b1a1a;
+  --bg-soft: #112624;
+  --card: #132b29;
+  --line: rgba(214, 181, 122, 0.22);
+  --gold: #d6b57a;
+  --gold-bright: #ecd29b;
+  --text: #f1ece1;
+  --muted: #9fb3ae;
+  --radius: 18px;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.1rem, 5vw, 3rem) 4rem;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background:
+    radial-gradient(60rem 30rem at 50% -8%, rgba(214, 181, 122, 0.16), transparent 70%),
+    radial-gradient(40rem 26rem at 100% 100%, rgba(46, 125, 110, 0.18), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Heading ---------- */
+h1 {
+  margin: 0 auto 2rem;
+  max-width: 18ch;
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 8vw, 4.8rem);
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 1px;
+  margin: 1.4rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Search ---------- */
+.input {
+  display: block;
+  width: min(100%, 520px);
+  margin: 0 auto 2.5rem;
+  padding: 1rem 1.5rem 1rem 3.3rem;
+  font: 500 1rem/1.2 var(--sans);
+  color: var(--text);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23d6b57a' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E")
+      no-repeat 1.2rem center,
+    rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  outline: none;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
+}
+
+.input::placeholder {
+  color: var(--muted);
+}
+
+.input:hover {
+  border-color: rgba(214, 181, 122, 0.45);
+}
+
+.input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(214, 181, 122, 0.16);
+}
+
+/* ---------- Loading ---------- */
+.loading {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.loading:empty {
+  display: none;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* ---------- Users grid ---------- */
+.users {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.6rem);
+}
+
+/* Works with any card markup script.js creates (div, article, li ...) */
+.users > * {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 1.6rem 1.5rem;
+  list-style: none;
+  overflow-wrap: anywhere;
+  background: linear-gradient(160deg, var(--card), var(--bg-soft));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.35s, box-shadow 0.35s;
+}
+
+.users > *::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.55;
+}
+
+.users > *:hover {
+  transform: translateY(-5px);
+  border-color: rgba(214, 181, 122, 0.55);
+  box-shadow: 0 28px 50px -24px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(214, 181, 122, 0.08);
+}
+
+.users img {
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin: 0 0 0.8rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  padding: 3px;
+  background: var(--bg);
+}
+
+.users h1,
+.users h2,
+.users h3,
+.users h4 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  animation: none;
+}
+
+.users h1::after {
+  display: none;
+}
+
+.users p,
+.users span,
+.users li {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+
+.users strong,
+.users b {
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.users a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.users a:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+}
+
+.users button {
+  align-self: flex-start;
+  margin-top: 0.8rem;
+  padding: 0.6rem 1.3rem;
+  font: 600 0.9rem var(--sans);
+  color: var(--bg);
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.users button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+/* ---------- Accessibility & polish ---------- */
+:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+@media (max-width: 520px) {
+  .input {
+    padding-block: 0.9rem;
+  }
+  .users {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
